@@ -23,6 +23,24 @@ SMTP_USERNAME = os.getenv("SMTP_USERNAME") or os.getenv("SENDER_EMAIL")
 SMTP_PASSWORD = os.getenv("SMTP_PASSWORD") or os.getenv("SENDER_PASSWORD")
 FROM_EMAIL = os.getenv("FROM_EMAIL", SMTP_USERNAME)
 
+# Domains that can never receive mail (RFC 2606 / RFC 6761). Submissions from
+# these addresses are treated as tests: the lead is saved as usual, but no
+# email goes out, so demos and test runs never email anyone or alert admins.
+TEST_EMAIL_DOMAINS = ("example.com", "example.org", "example.net")
+TEST_EMAIL_TLDS = (".test", ".example", ".invalid", ".localhost")
+
+
+def is_test_email(address: Optional[str]) -> bool:
+    """True for addresses on reserved test domains, which must never be emailed."""
+    domain = (address or "").rsplit("@", 1)[-1].strip().lower().rstrip(".")
+    if not domain:
+        return False
+    return (
+        domain in TEST_EMAIL_DOMAINS
+        or any(domain.endswith("." + d) for d in TEST_EMAIL_DOMAINS)
+        or domain.endswith(TEST_EMAIL_TLDS)
+    )
+
 
 def _send(
     *,
@@ -60,6 +78,9 @@ def send_admin_rfd_alert(
 ) -> None:
     """Send notification email to all administrators about a new RFD submission."""
     try:
+        if is_test_email(contact_email):
+            logger.info("Test submission from a reserved test domain; skipping admin RFD alert")
+            return
         if not SMTP_USERNAME or not SMTP_PASSWORD:
             logger.warning("SMTP credentials not configured, skipping admin RFD alert")
             return
@@ -144,6 +165,9 @@ def send_visitor_rfd_confirmation(
 ) -> None:
     """Send confirmation email to visitor after RFD submission."""
     try:
+        if is_test_email(visitor_email):
+            logger.info("Test submission from a reserved test domain; skipping visitor RFD confirmation")
+            return
         if not SMTP_USERNAME or not SMTP_PASSWORD:
             logger.warning("SMTP credentials not configured, skipping visitor RFD confirmation")
             return
@@ -240,6 +264,9 @@ def send_visitor_contact_confirmation(
 ) -> None:
     """Send confirmation email to visitor after Contact Us submission."""
     try:
+        if is_test_email(visitor_email):
+            logger.info("Test submission from a reserved test domain; skipping visitor contact confirmation")
+            return
         if not SMTP_USERNAME or not SMTP_PASSWORD:
             logger.warning("SMTP credentials not configured, skipping visitor contact confirmation")
             return
