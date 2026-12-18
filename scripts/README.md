@@ -5,7 +5,7 @@ This folder contains utility scripts for testing, setup, and database management
 ## Setup Scripts
 
 ### create_admin.py
-Creates default admin users in the database.
+Creates one admin user in the database.
 
 **Usage:**
 ```bash

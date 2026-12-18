@@ -181,40 +181,13 @@ If you see errors, check:
 
 4. Log in with the admin account you created via `python scripts/create_admin.py --email you@example.com --name "Your Name"`
 
-5. You should see the admin dashboard with analytics and sample data
+5. You should see the admin dashboard. It shows zeros until the first leads come in; submit a demo request on the site to create one.
 
-## Option 2: Local PostgreSQL Setup (Advanced)
+## Can I use a local PostgreSQL database instead?
 
-If you prefer to run PostgreSQL locally instead of using Supabase:
+Not without code changes. The backend reads and writes data through the Supabase client (`SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`), so it needs a Supabase project. The free plan is enough.
 
-### Requirements
-- PostgreSQL 13+ installed locally
-- `psql` command-line tool
-
-### Steps
-
-1. **Create database:**
-   ```bash
-   createdb nexusit
-   ```
-
-2. **Run setup script:**
-   ```bash
-   for f in supabase/migrations/*.sql; do psql nexusit -f "$f"; done
-   psql nexusit -f supabase/seed.sql
-   ```
-
-3. **Configure .env:**
-   ```env
-   DATABASE_URL=postgresql://postgres:yourpassword@localhost:5432/nexusit
-   SUPABASE_URL=  # Leave empty
-   SUPABASE_SERVICE_ROLE_KEY=  # Leave empty
-   ```
-
-**Limitations:**
-- Some Supabase-specific features won't work
-- You'll need to modify code that uses Supabase client
-- Authentication may need adjustments
+The schema itself is plain PostgreSQL: the files in `supabase/migrations/` and `supabase/seed.sql` also apply cleanly to a local database with `psql`, which is handy for inspecting the schema.
 
 ## Troubleshooting
 
