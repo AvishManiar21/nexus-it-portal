@@ -2,6 +2,9 @@
 
 This guide will help you configure email sending for visitor confirmation emails in the Nexus IT application.
 
+
+> **Hosting note:** Render's free plan blocks outgoing SMTP (ports 25, 465 and 587), so the deployed demo cannot send email. SMTP works when running locally and on paid hosting plans. Addresses on reserved test domains such as `example.com` never receive email, whatever the settings.
+
 ## Overview
 
 The application sends confirmation emails to visitors when they:

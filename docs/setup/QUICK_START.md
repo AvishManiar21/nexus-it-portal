@@ -7,7 +7,7 @@ Get the Nexus IT Solutions Portal running in 15 minutes with this step-by-step c
 Before you begin, make sure you have:
 
 - [ ] Node.js 20+ installed ([Download](https://nodejs.org/))
-- [ ] Python 3.9+ installed ([Download](https://python.org/))
+- [ ] Python 3.10+ installed ([Download](https://python.org/))
 - [ ] Git installed ([Download](https://git-scm.com/))
 - [ ] A Supabase account ([Sign up](https://supabase.com/))
 - [ ] A code editor (VS Code, Sublime, etc.)
