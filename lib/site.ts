@@ -26,6 +26,7 @@ export const FOOTER_LINKS = {
     { href: "/products", label: "Solutions" },
     { href: "/features", label: "Features" },
     { href: "/pricing", label: "Pricing" },
+    { href: "/guide", label: "How to try this demo" },
   ],
   Legal: [
     { href: "/privacy", label: "Privacy Policy" },

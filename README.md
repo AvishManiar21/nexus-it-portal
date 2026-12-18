@@ -6,6 +6,18 @@ A lead management web app for an IT services company. Visitors browse a product 
 
 The demo runs on Render's free plan. If nobody has used it for about 15 minutes it goes to sleep, and the first page load can take up to a minute.
 
+### Trying the demo
+
+The same steps are on the site at [/guide](https://nexus-it-portal-web.onrender.com/guide).
+
+1. Open **Solutions**, pick a product and play its demo video for a few seconds. Page views and video plays are recorded against your browser.
+2. Send a **demo request** or a **contact** message with made-up details (an `@example.com` address works). This turns your browsing into a lead.
+3. Sign in at **/admin/login** with a demo login.
+4. Open your lead from the dashboard. The timeline shows the pages and video from step 1, and the score shows which actions earned which points.
+5. Change its status and add a note; both are recorded with who and when.
+
+The demo sends no email, and its AI summary button shows an error because no language model is connected.
+
 ## What it does
 
 **Public site**
