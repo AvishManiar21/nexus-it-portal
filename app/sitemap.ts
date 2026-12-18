@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { fetchProducts } from "@/lib/api";
 import { SITE_URL } from "@/lib/site";
 
-const STATIC_PATHS = ["/", "/products", "/features", "/pricing", "/about", "/contact", "/rfd", "/privacy", "/terms"];
+const STATIC_PATHS = ["/", "/products", "/features", "/pricing", "/about", "/contact", "/rfd", "/guide", "/privacy", "/terms"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = await fetchProducts();
