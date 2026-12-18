@@ -1,6 +1,6 @@
 "use client";
 
-import { BACKEND_API_URL } from "@/lib/backend";
+import { BROWSER_BACKEND_URL } from "@/lib/backend";
 import { useState, ChangeEvent, useRef } from "react";
 import { useRouter } from "next/navigation";
 
@@ -41,7 +41,7 @@ export default function LeadStatusSelector({
 
     try {
       const response = await fetch(
-        `${BACKEND_API_URL}/leads/${leadId}/status`,
+        `${BROWSER_BACKEND_URL}/leads/${leadId}/status`,
         {
           method: "PATCH",
           headers: {

@@ -1,6 +1,6 @@
 "use client"
 
-import { BACKEND_API_URL } from "@/lib/backend"
+import { BROWSER_BACKEND_URL } from "@/lib/backend"
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
@@ -84,7 +84,7 @@ export default function AdminPage() {
 
   // Top leads by the rules-based score (state set in promise callbacks)
   useEffect(() => {
-    fetch(`${BACKEND_API_URL}/leads/scores`, { credentials: "include" })
+    fetch(`${BROWSER_BACKEND_URL}/leads/scores`, { credentials: "include" })
       .then((res) => (res.ok ? res.json() : []))
       .then((rows: LeadScoreSummary[]) => setHottest(rows.filter((r) => r.points > 0).slice(0, 5)))
       .catch((err) => {
@@ -114,8 +114,8 @@ export default function AdminPage() {
       try {
         setIsLoading(true)
         const [leadsRes, messagesRes] = await Promise.all([
-          fetch(`${BACKEND_API_URL}/leads/`, { credentials: 'include' }),
-          fetch(`${BACKEND_API_URL}/leads/contact-messages`, { credentials: 'include' })
+          fetch(`${BROWSER_BACKEND_URL}/leads/`, { credentials: 'include' }),
+          fetch(`${BROWSER_BACKEND_URL}/leads/contact-messages`, { credentials: 'include' })
         ])
 
         if (leadsRes.ok) {
@@ -140,7 +140,7 @@ export default function AdminPage() {
 
   // Pure request; callers update state in promise callbacks (safe inside effects)
   const requestMetrics = async (): Promise<DashboardMetrics> => {
-    const res = await fetch(`${BACKEND_API_URL}/analytics/dashboard`, { credentials: "include" })
+    const res = await fetch(`${BROWSER_BACKEND_URL}/analytics/dashboard`, { credentials: "include" })
     if (!res.ok) throw new Error(`Request failed with status ${res.status}`)
     return res.json()
   }

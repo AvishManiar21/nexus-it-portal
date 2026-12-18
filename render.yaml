@@ -1,0 +1,67 @@
+# Render Blueprint: deploys the whole portal on Render's free tier.
+#
+#   nexus-it-portal-api  FastAPI backend   (Python)
+#   nexus-it-portal-web  Next.js frontend  (Node)
+#
+# The database stays on Supabase. In Render: New > Blueprint, pick this repo,
+# then fill in the values marked "sync: false" when Render asks for them.
+# Full walkthrough: docs/setup/DEPLOY_RENDER.md
+#
+# Free services sleep after ~15 minutes without traffic; the first request
+# afterwards takes up to a minute while they wake.
+
+envVarGroups:
+  - name: nexus-shared
+    envVars:
+      # Signs admin sessions. Both services must use the same value, so it is
+      # generated once here and shared.
+      - key: SESSION_SECRET
+        generateValue: true
+
+services:
+  - type: web
+    name: nexus-it-portal-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - fromGroup: nexus-shared
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: NODE_ENV
+        value: production
+      # Supabase: Project Settings > API, and Settings > Database (Session pooler URL, port 6543)
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      # Optional: email notifications (see docs/setup/SMTP_SETUP_GUIDE.md)
+      - key: SMTP_SERVER
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USERNAME
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: FROM_EMAIL
+        sync: false
+
+  - type: web
+    name: nexus-it-portal-web
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start -- -p $PORT
+    envVars:
+      - fromGroup: nexus-shared
+      - key: NODE_VERSION
+        value: 22.12.0
+      # Public URL of nexus-it-portal-api, normally
+      # https://nexus-it-portal-api.onrender.com. If Render gave the API a
+      # different URL, change this value and redeploy this service.
+      - key: NEXT_PUBLIC_BACKEND_API_URL
+        sync: false
