@@ -53,7 +53,7 @@ def test_admin_alert_bccs_admins_and_escapes_visitor_input():
         mail.send_admin_rfd_alert(
             company='<a href="https://evil.example">Verify login</a>',
             contact_person="Eve\r\nBcc: victim@example.com",
-            contact_email="eve@example.com",
+            contact_email="eve@visitor.io",
             phone="<b>1</b>",
             products=["<img src=x>"],
             lead_id=7,
@@ -72,27 +72,27 @@ def test_admin_alert_bccs_admins_and_escapes_visitor_input():
 
 def test_visitor_rfd_confirmation_goes_only_to_visitor_and_escapes():
     mail.send_visitor_rfd_confirmation(
-        visitor_name="<script>x</script>", visitor_email="v@example.com",
+        visitor_name="<script>x</script>", visitor_email="v@visitor.io",
         company="Acme", products=["Cloud"],
     )
     _, recipients, msg = FakeSMTP.sent[0]
-    assert recipients == ["v@example.com"]
-    assert msg["To"] == "v@example.com"
+    assert recipients == ["v@visitor.io"]
+    assert msg["To"] == "v@visitor.io"
     assert "<script>" not in html_part(msg)
 
 
 def test_contact_confirmation_escapes_subject():
     mail.send_visitor_contact_confirmation(
-        visitor_name="Vic", visitor_email="v@example.com", subject_line="<i>hi</i>",
+        visitor_name="Vic", visitor_email="v@visitor.io", subject_line="<i>hi</i>",
     )
     _, recipients, msg = FakeSMTP.sent[0]
-    assert recipients == ["v@example.com"]
+    assert recipients == ["v@visitor.io"]
     assert "&lt;i&gt;hi&lt;/i&gt;" in html_part(msg)
 
 
 def test_no_smtp_credentials_sends_nothing(monkeypatch):
     monkeypatch.setattr(mail, "SMTP_PASSWORD", None)
-    mail.send_visitor_contact_confirmation("Vic", "v@example.com", "hi")
+    mail.send_visitor_contact_confirmation("Vic", "v@visitor.io", "hi")
     assert FakeSMTP.sent == []
 
 
@@ -102,4 +102,29 @@ def test_smtp_failure_is_swallowed(monkeypatch):
 
     monkeypatch.setattr(mail.smtplib, "SMTP", boom)
     # Must not raise: these run as background tasks
-    mail.send_visitor_rfd_confirmation("Vic", "v@example.com", "Acme", [])
+    mail.send_visitor_rfd_confirmation("Vic", "v@visitor.io", "Acme", [])
+
+
+@pytest.mark.parametrize(
+    "address",
+    ["demo@example.com", "QA@Example.Org", "a@sub.example.net", "x@nexus.test", "y@foo.invalid"],
+)
+def test_reserved_test_domains_are_detected(address):
+    assert mail.is_test_email(address)
+
+
+@pytest.mark.parametrize("address", ["v@visitor.io", "someone@gmail.com", "", None, "notanemail"])
+def test_real_addresses_are_not_test_addresses(address):
+    assert not mail.is_test_email(address)
+
+
+def test_test_submissions_send_no_email(monkeypatch):
+    db = mock.Mock()
+    monkeypatch.setattr(mail, "get_db", lambda: db)
+
+    mail.send_admin_rfd_alert("Acme", "Demo", "demo@example.com", "555", ["X"], 1)
+    mail.send_visitor_rfd_confirmation("Demo", "demo@example.com", "Acme", ["X"])
+    mail.send_visitor_contact_confirmation("Demo", "demo@example.com", "hi")
+
+    assert FakeSMTP.sent == []
+    db.table.assert_not_called()  # admin list is not even looked up
