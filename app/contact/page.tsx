@@ -143,7 +143,8 @@ export default function ContactPage() {
             <h2 className="text-lg font-semibold">How we respond</h2>
             <ol className="mt-4 space-y-4">
               <li className="flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line font-heading text-sm font-semibold text-ink">1</span><span className="pt-0.5">Every message is reviewed within one business day.</span></li>
-              <li className="flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line font-heading text-sm font-semibold text-ink">2</span><span className="pt-0.5">You hear back from someone who can answer, not a ticket bot.</span></li>            </ol>
+              <li className="flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line font-heading text-sm font-semibold text-ink">2</span><span className="pt-0.5">You hear back from someone who can answer, not a ticket bot.</span></li>
+            </ol>
           </div>
           <div className="rounded-lg border border-line p-5">
             <p className="font-semibold text-ink">Want to see a solution in action?</p>
