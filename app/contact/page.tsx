@@ -144,7 +144,6 @@ export default function ContactPage() {
             <ol className="mt-4 space-y-4">
               <li className="flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line font-heading text-sm font-semibold text-ink">1</span><span className="pt-0.5">Every message is reviewed within one business day.</span></li>
               <li className="flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line font-heading text-sm font-semibold text-ink">2</span><span className="pt-0.5">You hear back from someone who can answer, not a ticket bot.</span></li>
-              <li className="flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line font-heading text-sm font-semibold text-ink">3</span><span className="pt-0.5">We send a confirmation email as soon as you submit.</span></li>
             </ol>
           </div>
           <div className="rounded-lg border border-line p-5">
