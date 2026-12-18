@@ -51,7 +51,8 @@ app.add_middleware(
 
 # Add TrustedHost middleware in production to prevent host header attacks
 if os.getenv("NODE_ENV") == "production":
-    backend_domain = os.getenv("BACKEND_DOMAIN")
+    # Render sets RENDER_EXTERNAL_HOSTNAME to the service's own public hostname
+    backend_domain = os.getenv("BACKEND_DOMAIN") or os.getenv("RENDER_EXTERNAL_HOSTNAME")
     if not backend_domain:
         raise RuntimeError(
             "BACKEND_DOMAIN environment variable is required in production. "

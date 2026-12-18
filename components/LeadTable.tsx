@@ -1,6 +1,6 @@
 "use client";
 
-import { BACKEND_API_URL } from "@/lib/backend";
+import { BROWSER_BACKEND_URL } from "@/lib/backend";
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -20,7 +20,7 @@ interface Lead {
 // "score" is sorted in the browser; the others are sorted by the API
 type SortColumn = "name" | "email" | "company" | "status" | "created_at" | "score";
 
-const API_URL = BACKEND_API_URL;
+const API_URL = BROWSER_BACKEND_URL;
 
 export default function LeadTable() {
   const [leads, setLeads] = useState<Lead[]>([]);

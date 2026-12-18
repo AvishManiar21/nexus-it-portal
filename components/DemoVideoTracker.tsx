@@ -1,6 +1,6 @@
 "use client";
 
-import { BACKEND_API_URL } from "@/lib/backend";
+import { BROWSER_BACKEND_URL } from "@/lib/backend";
 import { useEffect, useRef, useCallback } from "react";
 
 interface Props {
@@ -42,7 +42,7 @@ function sendEvent(
     return;
   }
   console.log("[SEND] Making fetch request...");
-  fetch(`${BACKEND_API_URL}/events/video-engagement`, {
+  fetch(`${BROWSER_BACKEND_URL}/events/video-engagement`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({

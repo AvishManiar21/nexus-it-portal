@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BACKEND_API_URL } from "@/lib/backend";
+import { BROWSER_BACKEND_URL } from "@/lib/backend";
 import type { LeadInsights as Insights } from "@/lib/api";
 import ScoreBadge from "@/components/admin/ScoreBadge";
 
@@ -23,7 +23,7 @@ export default function LeadInsights({
     setIsGenerating(true);
     setError("");
     try {
-      const res = await fetch(`${BACKEND_API_URL}/leads/${leadId}/insights`, {
+      const res = await fetch(`${BROWSER_BACKEND_URL}/leads/${leadId}/insights`, {
         method: "POST",
         credentials: "include",
       });
